@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal de metas e preenchimento</title>
+  <link rel="stylesheet" href="custom.css?v=20261222b">
+</head>
+<body>
+  <div class="pagina">
+    <header class="app-header">
+      <div class="app-header-left">
+        <img src="logo-asplan.png" alt="" class="app-logo" id="logo">
+        <div>
+          <h1 class="app-title" id="titulo">Portal</h1>
+          <p class="app-subtitle" id="subtitulo">Carregando…</p>
+        </div>
+      </div>
+      <button type="button" class="btn-refresh" id="btn-refresh">Atualizar</button>
+    </header>
+    <p class="aviso" id="aviso" hidden></p>
+
+    <div class="abas">
+      <button type="button" class="aba ativa" data-aba="metas">Metas parciais</button>
+      <button type="button" class="aba" data-aba="rdqa">Preenchimento do RDQA</button>
+    </div>
+
+    <section class="secao secao-gerencial" id="aba-metas">
+      <h2 class="secao-titulo">Metas parciais</h2>
+      <p class="secao-lead" id="lead-metas">Os filtros valem para os gráficos, a lista e o detalhe da meta.</p>
+      <div class="filter-bar">
+        <div>
+          <div class="filter-label" id="rotulo-grupo">Coordenadoria</div>
+          <select id="grupo-metas" class="filtro"></select>
+        </div>
+        <div>
+          <div class="filter-label">Ano</div>
+          <select id="ano" class="filtro"></select>
+        </div>
+        <div>
+          <div class="filter-label">Quadrimestre</div>
+          <select id="quadrimestre" class="filtro"></select>
+        </div>
+        <div>
+          <div class="filter-label">Status de desempenho</div>
+          <select id="status" class="filtro"></select>
+        </div>
+      </div>
+      <div class="section-title">Posição no quadrimestre</div>
+      <div class="kpi-row" id="kpis"></div>
+      <div class="chart-row">
+        <div class="chart-card"><div id="grafico-rosca" class="chart-plot"></div></div>
+        <div class="chart-card"><div id="grafico-posicoes" class="chart-plot"></div></div>
+      </div>
+      <div class="section-title" id="titulo-agregacao">Coordenadorias</div>
+      <div class="chart-card"><div id="grafico-grupos" class="chart-plot"></div></div>
+      <div class="section-title" id="titulo-superadas">Metas já superadas no ano corrente</div>
+      <div class="kpi-row" id="kpis-superadas"></div>
+      <div class="chart-row">
+        <div class="chart-card"><div id="grafico-rosca-superadas" class="chart-plot"></div></div>
+        <div class="chart-card"><div id="grafico-superadas" class="chart-plot"></div></div>
+      </div>
+      <div class="section-title">Metas do quadrimestre</div>
+      <p class="secao-lead" id="contagem-lista"></p>
+      <div class="tabela-barra">
+        <button type="button" class="btn-exportar" id="btn-exportar">Exportar xlsx</button>
+      </div>
+      <div class="tabela-wrap">
+        <table class="metas">
+          <thead id="tabela-cabeca"></thead>
+          <tbody id="tabela-corpo"></tbody>
+        </table>
+      </div>
+      <div class="secao secao-detalhe">
+        <h2 class="secao-titulo">Detalhe da meta</h2>
+        <p class="secao-lead">Uma meta do recorte filtrado. Escolha no seletor ou clique numa linha da lista.</p>
+        <div class="filter-bar">
+          <div style="flex: 1 1 420px">
+            <div class="filter-label">Meta</div>
+            <select id="meta-sel" class="filtro"></select>
+          </div>
+        </div>
+        <div id="resumo-meta"></div>
+        <div class="chart-card" style="margin-top: 0.5rem"><div id="grafico-ano" class="chart-plot"></div></div>
+      </div>
+    </section>
+
+    <section class="secao secao-gerencial" id="aba-rdqa" hidden>
+      <h2 class="secao-titulo">Preenchimento do RDQA</h2>
+      <p class="secao-lead" id="subtitulo-rdqa"></p>
+      <div class="filter-bar">
+        <div>
+          <div class="filter-label" id="rotulo-grupo-rdqa">Coordenadoria</div>
+          <select id="grupo-rdqa" class="filtro" multiple size="4"></select>
+        </div>
+        <div>
+          <div class="filter-label">Recorte</div>
+          <select id="filtro-recorte" class="filtro">
+            <option value="Geral">Geral</option>
+            <option value="Ações">Ações</option>
+            <option value="Meta">Meta</option>
+          </select>
+        </div>
+        <div>
+          <div class="filter-label">Status preenchimento</div>
+          <select id="filtro-status-rdqa" class="filtro" multiple size="4"></select>
+        </div>
+        <div>
+          <div class="filter-label">Responsável ASPLAN</div>
+          <select id="filtro-responsavel" class="filtro" multiple size="4"></select>
+        </div>
+      </div>
+      <div class="tabela-barra" style="justify-content: flex-start; margin-top: 0.6rem">
+        <button type="button" class="btn-exportar" id="btn-limpar-rdqa">Limpar filtros do preenchimento</button>
+      </div>
+      <div class="section-title">Preenchimento pelas áreas</div>
+      <div class="kpi-row" id="kpis-preenchimento"></div>
+      <div class="chart-row">
+        <div class="chart-card"><div id="fig-donut" class="chart-plot"></div></div>
+        <div class="chart-card"><div id="fig-serie" class="chart-plot"></div></div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-card"><div id="fig-stack-grupo" class="chart-plot"></div></div>
+        <div class="chart-card"><div id="fig-mean-grupo" class="chart-plot"></div></div>
+      </div>
+      <div class="section-title">Qualificação ASPLAN</div>
+      <div class="kpi-row" id="kpis-validacao"></div>
+      <div class="section-title">Das metas completas — percentual por status de validação</div>
+      <div class="kpi-row" id="kpis-completas"></div>
+      <div class="chart-row">
+        <div class="chart-card"><div id="fig-carga" class="chart-plot chart-plot-alto"></div></div>
+        <div class="chart-card">
+          <div class="table-toolbar">
+            <div class="kpi-label">Fila operacional</div>
+            <button type="button" class="btn-exportar" id="btn-download-tabela">Baixar xlsx</button>
+          </div>
+          <div class="tabela-wrap">
+            <table class="metas">
+              <thead>
+                <tr>
+                  <th>Meta</th>
+                  <th>Secretaria</th>
+                  <th>Área</th>
+                  <th id="coluna-grupo">Coordenadoria</th>
+                  <th>Status</th>
+                  <th>%</th>
+                  <th>Validação</th>
+                  <th>Responsável ASPLAN</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-rdqa"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="plotly.min.js" defer></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="app.js?v=20261222b" defer></script>
+</body>
+</html>
